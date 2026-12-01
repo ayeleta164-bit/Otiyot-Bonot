@@ -230,10 +230,20 @@ function renderQ() {
     : cube(M, QUESTION_COLOR, `<span class="rot" id="rot" style="transform:${tf(q.rot, q.m)}">${b.type === 'match'
         ? `<span class="G ltr" style="font-size:66px">${q.show}</span>` : glyph(b, q.show, M)}</span>`, 'main');
   const face = o => b.type === 'math' ? numFace(+o, A) : b.type === 'match' ? `<span class="G ltr" style="font-size:50px">${o}</span>` : glyph(b, o, A);
+  const ans = q.opts.map((o, i) => `<button class="opt" data-o="${o}" aria-label="${o}">${cube(A, ANSWER_COLORS[i], face(o))}</button>`).join('');
+  // next question in the same round: swap only the cubes, so the screen and the pyramid stay still
+  if (S.q > 0 && V.querySelector('.view.q')) {
+    $('.count').textContent = `${S.q + 1} מתוך ${PER}`;
+    $('#hint').textContent = '';
+    $('.mid').innerHTML = mid; $('.ans').innerHTML = ans;
+    $('.mid').classList.remove('swap'); $('.ans').classList.remove('swap'); void $('.mid').offsetWidth;
+    $('.mid').classList.add('swap'); $('.ans').classList.add('swap');
+    return;
+  }
   V.innerHTML = `<div class="view q"><div class="bar">${back('journey')}<span class="bname">${b.n} · שלב ${S.stage + 1}</span><span class="count">${S.q + 1} מתוך ${PER}</span></div>
     <div class="ask">${canSay(`prompt-${b.k}`) ? `<button class="speak" id="speak" aria-label="השמעה">${SPK}</button>` : ''}<h1 class="H">${b.ask}</h1></div>
     <div class="play"><div class="mid">${mid}</div><p class="hint" id="hint" aria-live="polite"></p>
-    <div class="ans">${q.opts.map((o, i) => `<button class="opt" data-o="${o}" aria-label="${o}">${cube(A, ANSWER_COLORS[i], face(o))}</button>`).join('')}</div></div>
+    <div class="ans">${ans}</div></div>
     ${pyramid()}</div>`;
   if ($('#speak')) $('#speak').onclick = sayPrompt;
 }

@@ -92,6 +92,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .opt{border:0;background:none;padding:0;cursor:pointer;transition:transform .15s,opacity .25s}
 .opt:active{transform:translateY(3px)}
 .opt.gone{opacity:0}
+.swap{animation:swap .28s ease-out}
+@keyframes swap{from{opacity:0;transform:scale(.94)}}
 
 /* success pyramid */
 .pbase{position:relative;height:190px;flex:none;display:flex;justify-content:center;align-items:flex-end;margin:0 -16px calc(-1 * (var(--safe-b) + 22px))}
