@@ -1,0 +1,130 @@
+:root{
+  --navy:#2a2368;
+  --honey:#ffc56b;
+  --mint:#6fdcb2;
+  --text:#efeaff;
+  --soft:#cfc7ff;
+  --dim:#a99fe6;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#0f0d2e;color:var(--text);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.app{position:relative;height:100%;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 35%,#3a2f86,#1b1747 60%,#0f0d2e)}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
+#view{position:absolute;inset:0}
+
+.view{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  padding:calc(var(--safe-t) + 18px) 16px calc(var(--safe-b) + 22px);animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+
+.H{font-family:"Suez One",serif;font-weight:400;line-height:1.1;margin:0}
+.G{font-family:"Suez One",serif;color:var(--navy);line-height:1;display:inline-block}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.sub{text-align:center;color:var(--soft);margin:0 0 18px;font-size:16px}
+.title{font-size:32px;text-align:center;margin:10px 0 4px}
+
+.bar{display:flex;align-items:center;gap:10px;min-height:42px;flex:none}
+.ib{width:42px;height:42px;border-radius:13px;border:0;display:grid;place-items:center;background:rgba(255,255,255,.1);cursor:pointer;flex:none}
+.bname{font-weight:600;font-size:15px;color:var(--soft)}
+.pips{display:flex;gap:6px;margin-inline-start:auto}
+.pips i{width:16px;height:16px;border-radius:5px;background:rgba(255,255,255,.14)}
+.pips i.ok{background:var(--honey)}
+.pips i.meh{background:rgba(255,255,255,.55)}
+.pips i.now{box-shadow:inset 0 0 0 2px var(--honey)}
+
+.btn{border:0;cursor:pointer;border-radius:999px;height:58px;padding:0 30px;font:400 22px "Suez One",serif;color:var(--navy);
+  background:var(--honey);box-shadow:0 5px 0 #cf9440}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #cf9440}
+.link{border:0;background:none;color:var(--soft);font-weight:600;font-size:16px;cursor:pointer;padding:10px;min-height:44px}
+
+/* flat cube */
+.ob{position:relative;flex:none}
+.ob>svg{position:absolute;inset:0;overflow:visible}
+.ob>svg *{transition:fill .35s}
+.ob .face{position:absolute;left:0;bottom:0;display:grid;place-items:center;align-content:center;gap:5px}
+.face svg{display:block}
+.rot{display:inline-block;line-height:0;transition:transform .9s cubic-bezier(.34,1.25,.5,1)}
+.dots{display:grid;gap:4px;justify-items:center}
+.dots div{display:flex;gap:4px}
+.dots b{border-radius:50%;background:var(--navy)}
+
+/* home */
+.home{justify-content:center;gap:8px}
+.home .title{font-size:46px;margin:0}
+.home .tag{text-align:center;color:var(--soft);margin:8px 0 0;font-size:17px}
+.cluster{position:relative;flex:none;height:310px;width:330px;margin:6px auto 30px;animation:bob 5s ease-in-out infinite}
+.cluster>div{position:absolute}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.home .btn{align-self:center;width:240px}
+
+/* boards */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 6px}
+.bd{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:6px;font-weight:600;font-size:14px;padding:0;text-align:center}
+.bd small{display:block;font-weight:500;font-size:12px;color:var(--dim)}
+.prog{display:block;width:56px;height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:3px auto 0}
+.prog b{display:block;height:100%;background:var(--honey)}
+.bd.adv{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.07);text-align:start}
+.chip{font-size:11px;background:var(--honey);color:var(--navy);border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+
+/* journey */
+.path{position:relative;width:330px;height:520px;margin:4px auto 0;flex:none}
+.path svg.line{position:absolute;inset:0}
+.st{position:absolute;width:100px;margin-left:-50px;display:grid;justify-items:center;gap:3px;border:0;background:none;padding:0;cursor:pointer;font-weight:600;font-size:12px}
+.st:disabled{cursor:default}
+.st .sc{color:var(--honey);font-size:12px;min-height:15px;line-height:15px}
+.st.now .ob{filter:drop-shadow(0 0 14px rgba(255,197,107,.8))}
+.st .lbl{color:var(--soft);font-weight:500;white-space:nowrap}
+
+/* question */
+.ask{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;text-align:center;flex:none}
+.ask .H{font-size:26px}
+.speak{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.1);display:grid;place-items:center;cursor:pointer;flex:none}
+.play{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding-bottom:30px}
+.mid{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr}
+.plus{font:400 46px "Suez One",serif;color:#fff;margin-top:12px}
+.hint{text-align:center;color:var(--honey);min-height:24px;margin:14px 0 8px;font-size:16px}
+.ans{display:flex;justify-content:center;gap:16px;direction:ltr}
+.opt{border:0;background:none;padding:0;cursor:pointer;transition:transform .15s,opacity .25s}
+.opt:active{transform:translateY(3px)}
+.opt.ok{transform:translateY(-8px)}
+.opt.no{opacity:.3;cursor:default}
+.shake{animation:sh .35s}
+@keyframes sh{30%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+
+/* stage summary */
+.veil{position:absolute;inset:0;background:rgba(12,10,40,.6);display:grid;place-items:center;padding:20px;z-index:5;animation:in .3s}
+.card{width:100%;max-width:400px;border-radius:30px;padding:26px 22px 14px;text-align:center;background:linear-gradient(180deg,#3a3290,#2c2672);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -20px rgba(0,0,0,.6)}
+.card h2{font-size:34px}
+.stars5{display:flex;justify-content:center;gap:6px;margin:14px 0 6px;direction:ltr}
+.card p{margin:0;color:var(--soft)}
+.next{display:flex;align-items:center;gap:14px;margin:18px 0 20px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.07);text-align:start}
+.next span{display:block;color:var(--soft);font-size:14px}
+.next strong{font:400 20px "Suez One",serif}
+.petal{position:absolute;top:-16px;width:9px;height:13px;border-radius:50% 50% 50% 0;z-index:6;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* end */
+.tower{display:grid;justify-items:center;margin-top:6px}
+.tower>div{display:flex;gap:2px;margin-bottom:-6px;direction:ltr}
+.planet{width:280px;height:56px;margin:0 auto;flex:none;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,#ffc2d9,#e98bb7)}
+.row12{display:flex;justify-content:center;gap:3px;margin:12px 0}
+.sugg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sugg .bd{background:rgba(255,255,255,.07);border-radius:18px;padding:10px 6px}
+.end .btn{align-self:center;width:100%}
+
+@media (max-height:700px){
+  .home .title{font-size:40px}
+  .cluster{transform:scale(.8);transform-origin:top center;margin:0 auto -36px}
+  .title{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
