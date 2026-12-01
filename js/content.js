@@ -51,8 +51,8 @@ export const BOARDS = [
     names: MATCH.map((m, i) => (i > 9 ? 'אותיות דומות' : `A עד ${UP[m - 1]}`)) },
 ];
 
-export const PER = 5;       // questions per stage
-export const NEED = 4;      // first-try answers needed to open the next stage
+export const PER = 6;       // questions per stage (one per pyramid cube)
+export const NEED = 5;      // first-try answers needed to open the next stage
 export const LAST = 11;     // index of the last stage
 export const ANSWER_COLORS = ['#9b8cff', '#ffc56b', '#ff8fb8'];
 export const QUESTION_COLOR = '#f1eefc';   // neutral; never an answer colour or the success mint

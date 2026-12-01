@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on first visit; later visits work without a connection.
 // Bump VERSION whenever files change so phones pick up the new version.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `otiyot-bonot-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/content.js', 'js/audio.js', 'audio/clips.js',

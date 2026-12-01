@@ -51,6 +51,7 @@ const KEY = 'otiyot-bonot-v1';
 const fresh = () => ({ open: Object.fromEntries(BOARDS.map(b => [b.k, 0])), best: {}, practice: {} });
 let P = fresh();
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.open && s.best) P = { ...fresh(), ...s }; } catch (e) { /* private mode */ }
+if (!P.v) { for (const k of Object.keys(P.best)) P.best[k] = P.best[k].map(n => (n >= 4 ? n + 1 : n)); P.v = 2; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* storage blocked */ } };
 const DEV = new URLSearchParams(location.search).has('dev');   // ?dev opens every stage, for testing
 const openOf = k => DEV ? LAST : P.open[k];
@@ -166,7 +167,7 @@ function journey() {
     const inner = locked ? LOCK : `<span class="G" style="font-size:26px">${i + 1}</span>`;
     const col = locked ? '#4a4392' : done ? b.col : now ? '#ffc56b' : mix(b.col, '#3a2f86', 0.35);
     return `<button class="st${now ? ' now' : ''}" style="left:${x}px;top:${y - 34}px" data-st="${i}" ${locked ? 'disabled' : ''} aria-label="שלב ${i + 1}">
-      ${cube(52, col, inner)}<span class="sc">${n ? '★'.repeat(n >= 5 ? 3 : n >= 4 ? 2 : 1) : ''}</span><span class="lbl">${b.names[i]}</span></button>`;
+      ${cube(52, col, inner)}<span class="sc">${n ? '★'.repeat(n >= PER ? 3 : n >= NEED ? 2 : 1) : ''}</span><span class="lbl">${b.names[i]}</span></button>`;
   };
   V.innerHTML = `<div class="view journey"><div class="bar">${back('boards')}<span class="bname">${b.n}</span></div>
     <h1 class="H title">המסע</h1><p class="sub" style="margin-bottom:0">${doneCount(b.k)} מתוך 12 שלבים</p>
@@ -174,9 +175,48 @@ function journey() {
     ${pts.map((_, i) => st(i)).join('')}</div></div>`;
 }
 
-const pips = () => Array.from({ length: PER }, (_, i) => `<i class="${S.marks[i] || ''}${i === S.q && !S.marks[i] ? ' now' : ''}"></i>`).join('');
+/* ---------- success pyramid ----------
+   Each correct answer flies down and joins a 3-2-1 pyramid at the foot of the screen.
+   A mistake that was corrected lands as a see-through cube. A perfect round turns the whole pyramid gold. */
+const PS = 46, PW = PS + Math.round(PS * 0.16);
+const SLOTS = [[0, 0], [56, 0], [112, 0], [28, PS], [84, PS], [56, PS * 2]];   // [right, bottom] px, bottom row first
+const GOLD = '#ffd34d';
+const smallFace = (b, o) => b.type === 'math' ? `<span class="G" style="font-size:24px">${o}</span>`
+  : b.svg ? fruit(o, 32) : `<span class="G${b.ltr ? ' ltr' : ''}" style="font-size:27px">${o}</span>`;
+const slotHtml = (i, c) => `<div class="slot${c ? (c.solid ? ' on' : ' ghost') : ''}" id="slot${i}" style="right:${SLOTS[i][0]}px;bottom:${SLOTS[i][1]}px">${c ? cube(PS, c.col, c.face) : ''}</div>`;
+const pyramid = () => `<div class="pbase" aria-hidden="true"><div class="pplanet"></div><div class="pyr">${SLOTS.map((_, i) => slotHtml(i, S.pyr[i])).join('')}</div></div>`;
+function flyToPyramid(btn, i, cell) {
+  const app = $('#app').getBoundingClientRect(), src = btn.querySelector('.ob').getBoundingClientRect(), dst = $('#slot' + i).getBoundingClientRect();
+  const k = PW / src.width, dx = dst.left - src.left, dy = dst.top - src.top;
+  const f = document.createElement('div'); f.className = 'fly';
+  f.style.left = (src.left - app.left) + 'px'; f.style.top = (src.top - app.top) + 'px';
+  f.innerHTML = btn.innerHTML; recolor(f.querySelector('.ob'), cell.col);
+  if (!cell.solid) f.style.opacity = '.45';
+  $('#app').appendChild(f); btn.classList.add('gone');
+  const land = () => { f.remove(); S.pyr[i] = cell; const s = $('#slot' + i); if (s) { s.outerHTML = slotHtml(i, cell); $('#slot' + i).classList.add('land'); } };
+  if (!f.animate) return land();
+  f.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 70}px) scale(${(1 + k) / 2})`, offset: 0.45 },
+    { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 750, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' }).onfinish = land;
+}
+function sparks(el, n) {
+  const app = $('#app').getBoundingClientRect(), r = el.getBoundingClientRect();
+  for (let j = 0; j < n; j++) {
+    const p = document.createElement('span'); p.className = 'spark';
+    p.style.left = (r.left - app.left + r.width / 2) + 'px'; p.style.top = (r.top - app.top + r.height / 2) + 'px';
+    $('#app').appendChild(p);
+    const a = j / n * Math.PI * 2, d = 40 + Math.random() * 20;
+    if (!p.animate) { p.remove(); continue; }
+    p.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`, opacity: 0 }], { duration: 700, easing: 'ease-out' }).onfinish = () => p.remove();
+  }
+}
+function goldWave() {
+  SLOTS.forEach((_, i) => setTimeout(() => {
+    const s = $('#slot' + i); if (!s || !s.firstElementChild) return;
+    recolor(s.firstElementChild, GOLD); s.classList.add('gold'); s.classList.remove('land'); void s.offsetWidth; s.classList.add('land'); sparks(s, 6);
+  }, 250 + i * 160));
+}
 
-function startQ() { S.q = 0; S.marks = []; S.seen = []; S.practiced = 0; newQ(); }
+function startQ() { S.q = 0; S.marks = []; S.seen = []; S.practiced = 0; S.pyr = []; newQ(); }
 function newQ() {
   const q = makeQ(), pr = practiceOf(bd().k);
   if (pr[q.key] > 1) S.practiced++;
@@ -190,10 +230,11 @@ function renderQ() {
     : cube(M, QUESTION_COLOR, `<span class="rot" id="rot" style="transform:${tf(q.rot, q.m)}">${b.type === 'match'
         ? `<span class="G ltr" style="font-size:66px">${q.show}</span>` : glyph(b, q.show, M)}</span>`, 'main');
   const face = o => b.type === 'math' ? numFace(+o, A) : b.type === 'match' ? `<span class="G ltr" style="font-size:50px">${o}</span>` : glyph(b, o, A);
-  V.innerHTML = `<div class="view q"><div class="bar">${back('journey')}<span class="bname">${b.n} · שלב ${S.stage + 1}</span><span class="pips">${pips()}</span></div>
+  V.innerHTML = `<div class="view q"><div class="bar">${back('journey')}<span class="bname">${b.n} · שלב ${S.stage + 1}</span><span class="count">${S.q + 1} מתוך ${PER}</span></div>
     <div class="ask">${canSay(`prompt-${b.k}`) ? `<button class="speak" id="speak" aria-label="השמעה">${SPK}</button>` : ''}<h1 class="H">${b.ask}</h1></div>
     <div class="play"><div class="mid">${mid}</div><p class="hint" id="hint" aria-live="polite"></p>
-    <div class="ans">${q.opts.map((o, i) => `<button class="opt" data-o="${o}" aria-label="${o}">${cube(A, ANSWER_COLORS[i], face(o))}</button>`).join('')}</div></div></div>`;
+    <div class="ans">${q.opts.map((o, i) => `<button class="opt" data-o="${o}" aria-label="${o}">${cube(A, ANSWER_COLORS[i], face(o))}</button>`).join('')}</div></div>
+    ${pyramid()}</div>`;
   if ($('#speak')) $('#speak').onclick = sayPrompt;
 }
 
@@ -202,15 +243,23 @@ function answer(btn) {
   if (S.lock || btn.classList.contains('no')) return;
   if (btn.dataset.o === q.ans) {
     S.lock = true; chime(true); sayAnswer();
-    btn.classList.add('ok'); recolor(btn.querySelector('.ob'), SUCCESS_COLOR);
+    const col = ANSWER_COLORS[[...btn.parentNode.children].indexOf(btn)];
     V.querySelectorAll('.main').forEach(m => recolor(m, SUCCESS_COLOR));
     const r = $('#rot'); if (r) r.style.transform = 'none';
     $('#hint').textContent = '';
     if (S.first) delete pr[q.key];
     S.marks[S.q] = S.first ? 'ok' : 'meh';
-    V.querySelector('.pips').innerHTML = pips();
+    flyToPyramid(btn, S.q, { col, face: smallFace(b, q.ans), solid: S.first });
     save();
-    setTimeout(() => { if (S.view !== 'q') return; S.q++; S.q >= PER ? summary() : newQ(); }, 1500);
+    setTimeout(() => {
+      if (S.view !== 'q') return;
+      S.q++;
+      if (S.q < PER) return newQ();
+      const perfect = S.marks.every(m => m === 'ok');
+      $('#hint').textContent = '';
+      if (perfect) { goldWave(); setTimeout(() => S.view === 'q' && summary(), 250 + SLOTS.length * 160 + 700); }
+      else summary();
+    }, 1500);
   } else {
     if (S.first) pr[q.key] = BOOST;
     S.first = false; chime(false); save();
@@ -236,17 +285,18 @@ function summary() {
     const R = ROT[nx], r = (R.r[0] + R.r[1]) / 2;
     prev = cube(52, b.col, `<span class="rot" style="transform:${tf(r, R.m)}">${glyph(b, b.items[1], 52)}</span>`);
   } else prev = cube(52, b.col, `<span class="G ltr" style="font-size:24px">${b.ic}</span>`);
-  const praise = last ? 'סיימת את המסע!' : pick(PRAISE);
+  const praise = last ? 'סיימת את המסע!' : n === PER ? 'פירמידת זהב!' : pick(PRAISE);
   const veil = document.createElement('div'); veil.className = 'veil';
   veil.innerHTML = `<div class="card" role="dialog" aria-modal="true"><h2 class="H">${pass ? praise : 'כמעט!'}</h2>
-    <div class="stars5">${Array.from({ length: PER }, (_, i) => STAR(i < n, 40)).join('')}</div>
-    <p>${n} מתוך 5 בניסיון הראשון${pass ? '' : ' · צריך 4 כדי להמשיך'}</p>
+    <div class="stars5">${Array.from({ length: PER }, (_, i) => STAR(i < n, 36)).join('')}</div>
+    <p>${n} מתוך ${PER} בניסיון הראשון${pass ? '' : ` · צריך ${NEED} כדי להמשיך`}</p>
     ${last && pass ? '<div style="height:20px"></div>' : `<div class="next">${prev}<div><span>${pass ? 'השלב הבא' : 'עוד סיבוב באותו שלב'}</span><strong>${b.names[nx]}</strong></div></div>`}
     <button class="btn" id="cont" style="width:100%">${last && pass ? 'לסוף המסע' : pass ? 'ממשיכים' : 'עוד סיבוב'}</button>
     <button class="link" data-go="journey">למסלול</button></div>`;
+  V.querySelectorAll('.play').forEach(e => { e.style.visibility = 'hidden'; });
   V.firstElementChild.appendChild(veil);
   $('#cont').onclick = () => { if (last && pass) return go('end'); S.stage = nx; go('q'); };
-  if (pass) { confetti(); say(`praise-${PRAISE.indexOf(praise) + 1}`, praise); }
+  if (pass) { confetti(); if (PRAISE.includes(praise)) say(`praise-${PRAISE.indexOf(praise) + 1}`, praise); }
 }
 
 function confetti() {
