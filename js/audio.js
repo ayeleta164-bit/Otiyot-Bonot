@@ -39,17 +39,23 @@ function speak(text, lang) {
   } catch (e) { /* no voice on this device */ }
 }
 
+// Device voices mispronounce Hebrew letter names, so Hebrew is only ever played from recorded clips.
+// English still falls back to the device voice, which reads letter names correctly.
+const deviceVoiceOk = lang => lang.startsWith('en');
+export const canSay = (key, lang = 'he-IL') => Boolean(CLIPS[key]) || deviceVoiceOk(lang);
+
 let current;
 // key: clip name in audio/clips.js; text + lang: what to say if there is no clip
 export function say(key, text, lang = 'he-IL') {
   const file = CLIPS[key];
+  const fallback = () => { if (deviceVoiceOk(lang)) speak(text, lang); };
   if (file) {
     try {
       if (current) current.pause();
       current = new Audio(`audio/${file}`);
-      current.play().catch(() => speak(text, lang));
+      current.play().catch(fallback);
       return;
     } catch (e) { /* fall through */ }
   }
-  speak(text, lang);
+  fallback();
 }

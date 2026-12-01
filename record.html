@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הקלטות · אותיות בונות</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1747">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/record.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="H">הקלטות</h1>
+    <p class="lead">לכל קטע: לוחצים <b>הקלטה</b>, אומרים את המילה, ולוחצים <b>עצירה</b>. אפשר לשמוע ולהקליט שוב. השתיקה בהתחלה ובסוף נחתכת לבד. בסוף לוחצים <b>הורדה</b>.</p>
+    <div class="progress"><div class="pbar"><b id="pfill"></b></div><span id="pcount"></span></div>
+  </header>
+
+  <section class="card" id="card">
+    <div class="meta"><span id="group"></span><span id="pos"></span></div>
+    <div class="big" id="big"></div>
+    <div class="say" id="say"></div>
+    <p class="tip" id="tip"></p>
+    <div class="controls">
+      <button class="rec" id="rec"><span class="dot"></span><span id="recLabel">הקלטה</span></button>
+      <button class="sec" id="play" disabled>השמעה</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="nav">
+      <button class="sec" id="prev">הקודם</button>
+      <button class="sec" id="next">הבא</button>
+    </div>
+  </section>
+
+  <section class="all">
+    <h2 class="H">כל הקטעים</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="done">
+    <button class="dl" id="dl" disabled>הורדת כל ההקלטות</button>
+    <p class="note">מתקבל קובץ zip אחד. אם הגעת לכאן מהטלפון, עדיף לעשות את ההורדה ואת ההעלאה ל־GitHub מהמחשב. ההקלטות נשמרות בדפדפן הזה, כך שאפשר לסגור ולחזור אליהן.</p>
+    <button class="link" id="clear">מחיקת כל ההקלטות</button>
+  </section>
+</div>
+<script src="js/vendor/jszip.min.js"></script>
+<script type="module" src="js/record.js"></script>
+</body>
+</html>

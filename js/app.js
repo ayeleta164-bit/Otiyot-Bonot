@@ -1,6 +1,6 @@
 import { FRUIT_ART, ROT, SUM, MATCH, UP, NUM_SAY, BOARDS, PER, NEED, LAST,
   ANSWER_COLORS, QUESTION_COLOR, SUCCESS_COLOR, PRAISE } from './content.js';
-import { chime, say } from './audio.js';
+import { chime, say, canSay } from './audio.js';
 
 const $ = s => document.querySelector(s);
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -191,10 +191,10 @@ function renderQ() {
         ? `<span class="G ltr" style="font-size:66px">${q.show}</span>` : glyph(b, q.show, M)}</span>`, 'main');
   const face = o => b.type === 'math' ? numFace(+o, A) : b.type === 'match' ? `<span class="G ltr" style="font-size:50px">${o}</span>` : glyph(b, o, A);
   V.innerHTML = `<div class="view q"><div class="bar">${back('journey')}<span class="bname">${b.n} · שלב ${S.stage + 1}</span><span class="pips">${pips()}</span></div>
-    <div class="ask"><button class="speak" id="speak" aria-label="השמעה">${SPK}</button><h1 class="H">${b.ask}</h1></div>
+    <div class="ask">${canSay(`prompt-${b.k}`) ? `<button class="speak" id="speak" aria-label="השמעה">${SPK}</button>` : ''}<h1 class="H">${b.ask}</h1></div>
     <div class="play"><div class="mid">${mid}</div><p class="hint" id="hint" aria-live="polite"></p>
     <div class="ans">${q.opts.map((o, i) => `<button class="opt" data-o="${o}" aria-label="${o}">${cube(A, ANSWER_COLORS[i], face(o))}</button>`).join('')}</div></div></div>`;
-  $('#speak').onclick = sayPrompt;
+  if ($('#speak')) $('#speak').onclick = sayPrompt;
 }
 
 function answer(btn) {
