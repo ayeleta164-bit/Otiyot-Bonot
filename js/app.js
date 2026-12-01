@@ -343,5 +343,11 @@ $('#app').addEventListener('click', e => {
 go('home');
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  // when an update takes over, reload once on the home screen so the new version shows straight away
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded || S.view !== 'home') return;
+    reloaded = true; location.reload();
+  });
 }
