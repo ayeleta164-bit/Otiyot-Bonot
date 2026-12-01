@@ -1,5 +1,5 @@
 import { FRUIT_ART, ROT, SUM, MATCH, UP, NUM_SAY, BOARDS, PER, NEED, LAST,
-  ANSWER_COLORS, QUESTION_COLOR, SUCCESS_COLOR, PRAISE } from './content.js';
+  ANSWER_COLORS, QUESTION_COLOR, PRAISE } from './content.js';
 import { chime, say, canSay } from './audio.js';
 
 const $ = s => document.querySelector(s);
@@ -244,7 +244,7 @@ function answer(btn) {
   if (btn.dataset.o === q.ans) {
     S.lock = true; chime(true); sayAnswer();
     const col = ANSWER_COLORS[[...btn.parentNode.children].indexOf(btn)];
-    V.querySelectorAll('.main').forEach(m => recolor(m, SUCCESS_COLOR));
+    V.querySelectorAll('.main').forEach(m => recolor(m, col));
     const r = $('#rot'); if (r) r.style.transform = 'none';
     $('#hint').textContent = '';
     if (S.first) delete pr[q.key];

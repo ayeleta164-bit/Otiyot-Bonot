@@ -55,6 +55,5 @@ export const PER = 6;       // questions per stage (one per pyramid cube)
 export const NEED = 5;      // first-try answers needed to open the next stage
 export const LAST = 11;     // index of the last stage
 export const ANSWER_COLORS = ['#9b8cff', '#ffc56b', '#ff8fb8'];
-export const QUESTION_COLOR = '#f1eefc';   // neutral; never an answer colour or the success mint
-export const SUCCESS_COLOR = '#6fdcb2';
+export const QUESTION_COLOR = '#f1eefc';   // neutral until answered, then takes the chosen answer's colour
 export const PRAISE = ['כל הכבוד!', 'מעולה!', 'מצוין!'];
