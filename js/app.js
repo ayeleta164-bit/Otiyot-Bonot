@@ -231,12 +231,22 @@ function renderQ() {
         ? `<span class="G ltr" style="font-size:66px">${q.show}</span>` : glyph(b, q.show, M)}</span>`, 'main');
   const face = o => b.type === 'math' ? numFace(+o, A) : b.type === 'match' ? `<span class="G ltr" style="font-size:50px">${o}</span>` : glyph(b, o, A);
   const ans = q.opts.map((o, i) => `<button class="opt" data-o="${o}" aria-label="${o}">${cube(A, ANSWER_COLORS[i], face(o))}</button>`).join('');
-  // next question in the same round: swap only the cubes, so the screen and the pyramid stay still
+  // next question in the same round: the cubes stay where they are and only their letters and colours change
   if (S.q > 0 && V.querySelector('.view.q')) {
     $('.count').textContent = `${S.q + 1} מתוך ${PER}`;
     $('#hint').textContent = '';
-    $('.mid').innerHTML = mid; $('.ans').innerHTML = ans;
-    requestAnimationFrame(() => $('.play') && $('.play').classList.remove('out'));
+    // swap instantly: a colour fading on the top cube would briefly match the right answer's colour
+    const play = $('.play'); play.classList.add('instant');
+    requestAnimationFrame(() => requestAnimationFrame(() => play.classList.remove('instant')));
+    const tops = [...V.querySelectorAll('.main')];
+    const topFaces = b.type === 'math' ? [numFace(q.a, M), numFace(q.c, M)]
+      : [`<span class="rot" id="rot" style="transform:${tf(q.rot, q.m)}">${b.type === 'match' ? `<span class="G ltr" style="font-size:66px">${q.show}</span>` : glyph(b, q.show, M)}</span>`];
+    tops.forEach((m, i) => { m.querySelector('.face').innerHTML = topFaces[i]; recolor(m, QUESTION_COLOR); });
+    [...V.querySelectorAll('.opt')].forEach((btn, i) => {
+      const o = q.opts[i];
+      btn.className = 'opt'; btn.dataset.o = o; btn.setAttribute('aria-label', o);
+      btn.querySelector('.face').innerHTML = face(o); recolor(btn.querySelector('.ob'), ANSWER_COLORS[i]);
+    });
     return;
   }
   V.innerHTML = `<div class="view q"><div class="bar">${back('journey')}<span class="bname">${b.n} · שלב ${S.stage + 1}</span><span class="count">${S.q + 1} מתוך ${PER}</span></div>
@@ -263,7 +273,7 @@ function answer(btn) {
     setTimeout(() => {
       if (S.view !== 'q') return;
       S.q++;
-      if (S.q < PER) { $('.play').classList.add('out'); return setTimeout(() => S.view === 'q' && newQ(), 200); }
+      if (S.q < PER) return newQ();
       const perfect = S.marks.every(m => m === 'ok');
       $('#hint').textContent = '';
       if (perfect) { goldWave(); setTimeout(() => S.view === 'q' && summary(), 250 + SLOTS.length * 160 + 700); }
