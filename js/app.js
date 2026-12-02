@@ -236,8 +236,7 @@ function renderQ() {
     $('.count').textContent = `${S.q + 1} מתוך ${PER}`;
     $('#hint').textContent = '';
     $('.mid').innerHTML = mid; $('.ans').innerHTML = ans;
-    $('.mid').classList.remove('swap'); $('.ans').classList.remove('swap'); void $('.mid').offsetWidth;
-    $('.mid').classList.add('swap'); $('.ans').classList.add('swap');
+    requestAnimationFrame(() => $('.play') && $('.play').classList.remove('out'));
     return;
   }
   V.innerHTML = `<div class="view q"><div class="bar">${back('journey')}<span class="bname">${b.n} · שלב ${S.stage + 1}</span><span class="count">${S.q + 1} מתוך ${PER}</span></div>
@@ -264,7 +263,7 @@ function answer(btn) {
     setTimeout(() => {
       if (S.view !== 'q') return;
       S.q++;
-      if (S.q < PER) return newQ();
+      if (S.q < PER) { $('.play').classList.add('out'); return setTimeout(() => S.view === 'q' && newQ(), 200); }
       const perfect = S.marks.every(m => m === 'ok');
       $('#hint').textContent = '';
       if (perfect) { goldWave(); setTimeout(() => S.view === 'q' && summary(), 250 + SLOTS.length * 160 + 700); }

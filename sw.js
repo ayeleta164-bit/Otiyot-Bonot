@@ -1,7 +1,7 @@
 // Offline support. With a connection the game always loads the newest files from the site;
 // a copy of everything is kept so the game still opens without a connection.
 // Bump VERSION whenever files change.
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = `otiyot-bonot-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/content.js', 'js/audio.js', 'audio/clips.js',
