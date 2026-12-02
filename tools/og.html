@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+#og{position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#3a2f86,#1b1747 60%,#0f0d2e);color:#efeaff;font-family:Rubik,sans-serif}
+.txt{position:absolute;right:80px;top:150px;width:560px}
+h1{margin:0;font:400 92px/1.05 "Suez One",serif;letter-spacing:-.01em}
+p{margin:22px 0 0;font:500 34px/1.35 Rubik,sans-serif;color:#cfc7ff}
+.age{display:inline-block;margin-top:28px;font:600 26px Rubik,sans-serif;color:#2a2368;background:#ffc56b;border-radius:999px;padding:8px 22px}
+.cubes{position:absolute;left:40px;top:40px;width:520px;height:560px}
+.cubes>div{position:absolute}
+.planet{position:absolute;left:-60px;bottom:-60px;width:640px;height:150px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,#ffc2d9,#e98bb7)}
+.st{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff}
+</style></head><body>
+<div id="og"><div id="sky"></div><div class="planet"></div><div class="cubes" id="cubes"></div>
+  <div class="txt"><h1>התאמות בונות</h1><p>לומדים אותיות, מספרים וחשבון, ומתרגלים ראייה מרחבית</p><span class="age">לגילאי <bdi dir="ltr">4–7</bdi></span></div>
+</div>
+<script>
+const mix=(a,b,t)=>{const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+function cube(S,c,inner){const d=Math.round(S*.16),W=S+d;
+  return `<div style="position:relative;width:${W}px;height:${W}px"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" style="position:absolute;inset:0">
+  <path d="M0 ${d} L${d} 0 H${W} V${S} L${S} ${W} H0Z" fill="${mix(c,'#2a1f6a',.3)}"/><path d="M0 ${d+.5} L${d} 0 H${W} L${S} ${d+.5}Z" fill="${mix(c,'#ffffff',.42)}"/>
+  <rect x="0" y="${d}" width="${S}" height="${S}" fill="${c}"/></svg>
+  <div style="position:absolute;left:0;bottom:0;width:${S}px;height:${S}px;display:grid;place-items:center;font:400 ${S*.62}px/1 'Suez One',serif;color:#2a2368">${inner}</div></div>`;}
+const at=(css,html)=>`<div style="${css}">${html}</div>`;
+const rot=(d,s)=>`<span style="display:inline-block;transform:rotate(${d}deg)">${s}</span>`;
+const apple='<svg width="72" height="72" viewBox="0 0 64 64"><path d="M32 18c-6-5-20-4-20 12 0 14 9 26 15 26 3 0 3-1.5 5-1.5s2 1.5 5 1.5c6 0 15-12 15-26 0-16-14-17-20-12z" fill="#ef4b4b"/><path d="M32 18c0-5 1-9 4-12" stroke="#6b3b1e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 14c4-6 12-6 14-4-3 5-9 6-14 4z" fill="#4caf50"/></svg>';
+// a small pyramid on the planet plus loose cubes in the sky
+document.getElementById('cubes').innerHTML=
+  at('left:150px;top:30px',cube(150,'#ff8fb8',rot(-14,'א')))+
+  at('left:0;top:150px',cube(110,'#8fb4ff',rot(18,'1')))+
+  at('left:330px;top:170px',cube(100,'#ffc56b',rot(-20,'A')))+
+  at('left:40px;top:20px',cube(80,'#ff9f8f',rot(24,apple)))+
+  at('left:130px;top:380px',cube(84,'#9b8cff','ב'))+at('left:228px;top:380px',cube(84,'#6fdcb2','3'))+at('left:326px;top:380px',cube(84,'#ff8fb8','a'))+
+  at('left:179px;top:296px',cube(84,'#ffc56b','2'))+at('left:277px;top:296px',cube(84,'#9b8cff','ג'));
+let s=5,h='';for(let i=0;i<60;i++){s=s*16807%2147483647;const x=s%1200;s=s*16807%2147483647;const y=s%630;s=s*16807%2147483647;h+=`<i class="st" style="left:${x}px;top:${y}px;opacity:${.2+(s%7)/10}"></i>`;}
+document.getElementById('sky').innerHTML=h;
+</script></body></html>

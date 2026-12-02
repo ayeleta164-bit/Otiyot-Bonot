@@ -30,7 +30,7 @@
 | `js/audio.js` | צלילים והקראה |
 | `audio/clips.js` | רשימת קבצי ההקראה המוקלטים (ריקה עד שייבחר קול) |
 | `sw.js`, `manifest.webmanifest` | עבודה בלי אינטרנט והתקנה במסך הבית |
-| `tools/` | יצירת האייקונים: `node tools/make-icons.js` |
+| `tools/` | יצירת האייקונים (`node tools/make-icons.js`) ותמונת השיתוף `og.jpg` (`node tools/make-og.js`) |
 
 ### יצירת שאלות
 

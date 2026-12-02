@@ -137,7 +137,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .pbase{height:160px;transform:scale(.85);transform-origin:bottom center}
   .ask{margin-top:10px}
   .home .title{font-size:40px}
-  .cluster{transform:scale(.8);transform-origin:top center;margin:0 auto -36px}
+  /* `scale` (not transform) so the floating animation does not cancel the shrink */
+  .cluster{scale:.8;transform-origin:top center;margin:0 auto -36px}
   .title{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
