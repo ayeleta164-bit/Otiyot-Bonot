@@ -150,7 +150,7 @@ function boards() {
   const card = (b, i) => {
     const n = doneCount(b.k), Sz = b.adv ? 60 : 62;
     return `<button class="bd${b.adv ? ' adv' : ''}" data-b="${i}">${cube(Sz, b.col, icon(b, Sz))}
-      <span>${b.n}${b.adv ? '<span class="chip">מתקדם</span>' : ''}<small>${b.adv ? 'למי שכבר קורא' : n ? `${n} מתוך 12` : 'חדש'}</small>
+      <span>${b.n}${b.adv ? '<span class="chip">מתקדם</span>' : ''}${b.adv ? '<small>למי שכבר קורא</small>' : n ? `<small>${n} מתוך 12</small>` : ''}
       ${b.adv ? '' : `<span class="prog"><b style="width:${n / 12 * 100}%"></b></span>`}</span></button>`;
   };
   V.innerHTML = `<div class="view boards"><div class="bar">${back('home')}</div><h1 class="H title">במה נשחק?</h1><p class="sub">בחרו קובייה</p>
