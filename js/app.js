@@ -135,7 +135,7 @@ function go(view) {
 
 function home() {
   const at = (css, html) => `<div style="${css}">${html}</div>`;
-  V.innerHTML = `<div class="view home"><h1 class="H title">אותיות בונות</h1><p class="tag">אותיות, מספרים וראייה מרחבית</p>
+  V.innerHTML = `<div class="view home"><h1 class="H title">התאמות בונות</h1><p class="tag">אותיות, מספרים וראייה מרחבית</p>
     <div class="cluster" aria-hidden="true">
       ${at('right:100px;top:40px', cube(118, '#ff8fb8', `<span class="rot" style="transform:rotate(-14deg)"><span class="G" style="font-size:78px">א</span></span>`))}
       ${at('right:8px;top:180px', cube(74, '#ffc56b', `<span class="rot" style="transform:rotate(18deg)"><span class="G ltr" style="font-size:50px">A</span></span>`))}
