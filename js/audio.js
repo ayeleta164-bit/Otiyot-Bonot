@@ -4,8 +4,22 @@
 
 import { CLIPS } from '../audio/clips.js';
 
+// Mute switch, remembered on this device
+let muted = false;
+try { muted = localStorage.getItem('otiyot-bonot-muted') === '1'; } catch (e) { /* storage blocked */ }
+export const isMuted = () => muted;
+export function setMuted(on) {
+  muted = on;
+  try { localStorage.setItem('otiyot-bonot-muted', on ? '1' : '0'); } catch (e) { /* storage blocked */ }
+  if (on) {
+    try { speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+    if (current) current.pause();
+  }
+}
+
 let ctx;
 export function chime(ok) {
+  if (muted) return;
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
@@ -47,6 +61,7 @@ export const canSay = (key, lang = 'he-IL') => Boolean(CLIPS[key]) || deviceVoic
 let current;
 // key: clip name in audio/clips.js; text + lang: what to say if there is no clip
 export function say(key, text, lang = 'he-IL') {
+  if (muted) return;
   const file = CLIPS[key];
   const fallback = () => { if (deviceVoiceOk(lang)) speak(text, lang); };
   if (file) {

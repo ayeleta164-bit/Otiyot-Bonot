@@ -1,6 +1,6 @@
 import { FRUIT_ART, ROT, SUM, MATCH, UP, NUM_SAY, BOARDS, PER, NEED, LAST,
   ANSWER_COLORS, QUESTION_COLOR, PRAISE } from './content.js';
-import { chime, say, canSay } from './audio.js';
+import { chime, say, canSay, isMuted, setMuted } from './audio.js';
 
 const $ = s => document.querySelector(s);
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -349,6 +349,15 @@ $('#app').addEventListener('click', e => {
   const st = e.target.closest('[data-st]'); if (st && !st.disabled) { S.stage = +st.dataset.st; return go('q'); }
   const o = e.target.closest('.opt'); if (o) answer(o);
 });
+
+{ // sound on/off, in the top corner of every screen
+  const ON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  const btn = document.createElement('button'); btn.className = 'mute'; btn.id = 'mute';
+  const show = () => { const m = isMuted(); btn.innerHTML = m ? OFF : ON; btn.setAttribute('aria-pressed', m); btn.setAttribute('aria-label', m ? 'הפעלת קול' : 'השתקה'); btn.classList.toggle('off', m); };
+  btn.addEventListener('click', e => { e.stopPropagation(); setMuted(!isMuted()); show(); });
+  show(); $('#app').appendChild(btn);
+}
 
 { // starry sky, same every time
   let s = 17, h = '';
