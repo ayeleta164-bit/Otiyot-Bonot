@@ -117,12 +117,16 @@ function makeQ() {
 const tf = (r, m) => `${m ? 'scaleX(-1) ' : ''}rotate(${r}deg)`;
 
 /* ---------- narration ---------- */
+const EN_NAMES = { A: 'ay', B: 'bee', C: 'see', D: 'dee', E: 'ee', F: 'eff', G: 'gee', H: 'aitch', I: 'eye', J: 'jay', K: 'kay', L: 'el', M: 'em',
+  N: 'en', O: 'oh', P: 'pee', Q: 'cue', R: 'are', S: 'ess', T: 'tee', U: 'you', V: 'vee', W: 'double you', X: 'ex', Y: 'why', Z: 'zee' };
 function sayPrompt() { say(`prompt-${bd().k}`, bd().ask); }
 function sayAnswer() {
   const b = bd(), q = S.cur;
   if (b.type === 'math') return say(`num-${q.ans}`, NUM_SAY[+q.ans]);
   if (b.say) return say(`${b.k === 'he' ? 'he' : b.k}-${q.ans}`, b.say[b.items.indexOf(q.ans)]);
-  say(`en-${q.ans.toUpperCase()}`, q.ans.toUpperCase(), 'en-US');
+  // say the letter's name as a word, so the voice never adds "capital" or "small"
+  const L = q.ans.toUpperCase();
+  say(`en-${L}`, EN_NAMES[L] || L.toLowerCase(), 'en-US');
 }
 
 /* ---------- views ---------- */
