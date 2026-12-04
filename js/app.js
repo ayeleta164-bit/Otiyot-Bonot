@@ -179,6 +179,23 @@ function journey() {
     ${pts.map((_, i) => st(i)).join('')}</div></div>`;
 }
 
+/* ---------- tablets ----------
+   The game is designed for a phone. On a tablet it is drawn larger so cubes and buttons fit the screen. */
+let SCALE = 1;
+function fit() {
+  const w = innerWidth, h = innerHeight, app = $('#app');
+  const k = w >= 600 ? Math.min(h / 700, w / 440, 1.7) : 1;
+  SCALE = k > 1.02 ? k : 1;
+  app.classList.toggle('big', SCALE > 1);
+  if (SCALE > 1) {
+    app.style.setProperty('--k', SCALE);
+    app.style.setProperty('--h', h / SCALE + 'px');
+    app.style.setProperty('--w', Math.min(w / SCALE, 520) + 'px');
+  }
+}
+fit();
+addEventListener('resize', fit);
+
 /* ---------- success pyramid ----------
    Each correct answer flies down and joins a 3-2-1 pyramid at the foot of the screen.
    A mistake that was corrected lands as a see-through cube. A perfect round turns the whole pyramid gold. */
@@ -190,10 +207,11 @@ const smallFace = (b, o) => b.type === 'math' ? `<span class="G" style="font-siz
 const slotHtml = (i, c) => `<div class="slot${c ? (c.solid ? ' on' : ' ghost') : ''}" id="slot${i}" style="right:${SLOTS[i][0]}px;bottom:${SLOTS[i][1]}px">${c ? cube(PS, c.col, c.face) : ''}</div>`;
 const pyramid = () => `<div class="pbase" aria-hidden="true"><div class="pplanet"></div><div class="pyr">${SLOTS.map((_, i) => slotHtml(i, S.pyr[i])).join('')}</div></div>`;
 function flyToPyramid(btn, i, cell) {
+  // screen positions are divided by SCALE: on tablets the whole game is drawn larger
   const app = $('#app').getBoundingClientRect(), src = btn.querySelector('.ob').getBoundingClientRect(), dst = $('#slot' + i).getBoundingClientRect();
-  const k = PW / src.width, dx = dst.left - src.left, dy = dst.top - src.top;
+  const k = PW * SCALE / src.width, dx = (dst.left - src.left) / SCALE, dy = (dst.top - src.top) / SCALE;
   const f = document.createElement('div'); f.className = 'fly';
-  f.style.left = (src.left - app.left) + 'px'; f.style.top = (src.top - app.top) + 'px';
+  f.style.left = (src.left - app.left) / SCALE + 'px'; f.style.top = (src.top - app.top) / SCALE + 'px';
   f.innerHTML = btn.innerHTML; recolor(f.querySelector('.ob'), cell.col);
   if (!cell.solid) f.style.opacity = '.45';
   $('#app').appendChild(f); btn.classList.add('gone');
@@ -206,7 +224,7 @@ function sparks(el, n) {
   const app = $('#app').getBoundingClientRect(), r = el.getBoundingClientRect();
   for (let j = 0; j < n; j++) {
     const p = document.createElement('span'); p.className = 'spark';
-    p.style.left = (r.left - app.left + r.width / 2) + 'px'; p.style.top = (r.top - app.top + r.height / 2) + 'px';
+    p.style.left = (r.left - app.left + r.width / 2) / SCALE + 'px'; p.style.top = (r.top - app.top + r.height / 2) / SCALE + 'px';
     $('#app').appendChild(p);
     const a = j / n * Math.PI * 2, d = 40 + Math.random() * 20;
     if (!p.animate) { p.remove(); continue; }
