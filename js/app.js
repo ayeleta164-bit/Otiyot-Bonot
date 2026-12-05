@@ -123,7 +123,7 @@ function sayPrompt() { say(`prompt-${bd().k}`, bd().ask); }
 function sayAnswer() {
   const b = bd(), q = S.cur;
   if (b.type === 'math') return say(`num-${q.ans}`, NUM_SAY[+q.ans]);
-  if (b.say) return say(`${b.k === 'he' ? 'he' : b.k}-${q.ans}`, b.say[b.items.indexOf(q.ans)]);
+  if (b.say) return say(`${b.k}-${q.ans}`, b.say[b.items.indexOf(q.ans)], b.sayLang || 'he-IL');
   // say the letter's name as a word, so the voice never adds "capital" or "small"
   const L = q.ans.toUpperCase();
   say(`en-${L}`, EN_NAMES[L] || L.toLowerCase(), 'en-US');

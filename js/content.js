@@ -42,9 +42,10 @@ export const BOARDS = [
     items: '0123456789'.split(''), say: NUM_SAY.slice(0, 10),
     twins: [['6', '9', '8'], ['1', '7', '4'], ['3', '8', '5'], ['2', '5', '7']],
     traps: [['6', '9'], ['2', '5']] },
-  { k: 'fruit', n: 'פירות', ic: 'apple', svg: 1, col: '#ff9f8f', type: 'rot', names: NAMES_M, ask: 'איזה פרי מסתתר כאן?',
+  // fruit names are spoken in English
+  { k: 'fruit', n: 'פירות', ic: 'apple', svg: 1, col: '#ff9f8f', type: 'rot', names: NAMES_M, ask: 'איזה פרי מסתתר כאן?', sayLang: 'en-US',
     items: ['apple', 'banana', 'pear', 'straw', 'orange', 'grapes'],
-    say: ['תַּפּוּחַ', 'בָּנָנָה', 'אַגָּס', 'תּוּת', 'תַּפּוּז', 'עֲנָבִים'],
+    say: ['apple', 'banana', 'pear', 'strawberry', 'orange', 'grapes'],
     twins: [['apple', 'orange', 'pear'], ['banana', 'pear'], ['grapes', 'straw']], traps: [] },
   { k: 'math', n: 'חשבון', ic: '2+3', ltr: 1, col: '#b9a2ff', type: 'math', ask: 'כמה זה?', names: SUM.map(m => `חיבור עד ${m}`) },
   { k: 'match', n: 'גדולה וקטנה', ic: 'Aa', ltr: 1, col: '#ffe27a', type: 'match', adv: 1, ask: 'מצאו את האות הקטנה', lang: 'en-US',

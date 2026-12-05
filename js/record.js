@@ -5,7 +5,6 @@ const LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
 const LETTER_SAY = 'אָלֶף בֵּית גִּימֶל דָּלֶת הֵא וָו זַיִן חֵית טֵית יוֹד כַּף לָמֶד מֵם נוּן סָמֶךְ עַיִן פֵּא צָדִי קוֹף רֵישׁ שִׁין תָּו'.split(' ');
 const LETTER_FILE = 'alef bet gimel dalet he vav zayin het tet yod kaf lamed mem nun samekh ayin pe tsadi qof resh shin tav'.split(' ');
 const NUM_SAY = 'אֶפֶס אַחַת שְׁתַּיִם שָׁלוֹשׁ אַרְבַּע חָמֵשׁ שֵׁשׁ שֶׁבַע שְׁמוֹנֶה תֵּשַׁע עֶשֶׂר'.split(' ');
-const FRUITS = [['apple', 'תַּפּוּחַ'], ['banana', 'בָּנָנָה'], ['pear', 'אַגָּס'], ['straw', 'תּוּת'], ['orange', 'תַּפּוּז'], ['grapes', 'עֲנָבִים']];
 const PROMPTS = [
   ['he', 'איזו אות מסתתרת כאן?'], ['ABC', 'איזו אות באנגלית מסתתרת כאן?'], ['abc', 'איזו אות קטנה מסתתרת כאן?'],
   ['num', 'איזה מספר מסתתר כאן?'], ['fruit', 'איזה פרי מסתתר כאן?'], ['math', 'כמה זה?'], ['match', 'מצאו את האות הקטנה'],
@@ -16,7 +15,6 @@ const PRAISE = ['כל הכבוד!', 'מעולה!', 'מצוין!'];
 const ITEMS = [
   ...LETTERS.map((l, i) => ({ key: `he-${l}`, file: `he/letter-${String(i + 1).padStart(2, '0')}-${LETTER_FILE[i]}.wav`, big: l, say: LETTER_SAY[i], group: 'שמות האותיות', tip: 'רק שם האות, בלי "האות"' })),
   ...NUM_SAY.map((s, n) => ({ key: `num-${n}`, file: `he/num-${String(n).padStart(2, '0')}.wav`, big: String(n), say: s, group: 'מספרים', tip: 'בלשון נקבה, כמו בספירה' })),
-  ...FRUITS.map(([k, s]) => ({ key: `fruit-${k}`, file: `he/fruit-${k}.wav`, big: s.replace(/[֑-ׇ]/g, ''), say: s, group: 'פירות', tip: '' })),
   ...PROMPTS.map(([k, s]) => ({ key: `prompt-${k}`, file: `he/prompt-${k}.wav`, big: s, say: '', group: 'שאלות', tip: 'בקול שואל וחם', small: 1 })),
   ...PRAISE.map((s, i) => ({ key: `praise-${i + 1}`, file: `he/praise-${i + 1}.wav`, big: s, say: '', group: 'עידוד', tip: 'בהתלהבות', small: 1 })),
 ];
